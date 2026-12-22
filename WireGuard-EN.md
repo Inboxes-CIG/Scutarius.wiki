@@ -1,6 +1,6 @@
 # WireGuard (English)
 
-[Deutsch](WireGuard-DE) · [Installation](Installation-EN) · [Wiki home](Home)
+[Deutsch](WireGuard-DE.md) · [Installation](Installation-EN.md) · [Wiki home](Home.md)
 
 ![WireGuard page](assets/wireguard.png)
 

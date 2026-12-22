@@ -1,6 +1,6 @@
 # IPsec (Deutsch)
 
-[English](IPsec-EN) · [Installation](Installation-DE) · [Zum Wiki-Start](Home)
+[English](IPsec-EN.md) · [Installation](Installation-DE.md) · [Zum Wiki-Start](Home.md)
 
 ![IPsec-Seite](assets/ipsec.png)
 

@@ -1,6 +1,6 @@
 # Routing: Prefix-Listen, BGP- und OSPF-Filter (Deutsch)
 
-[English](Routing-EN) · [Installation](Installation-DE) · [Funktionen](Funktionen-DE) · [Zum Wiki-Start](Home)
+[English](Routing-EN.md) · [Installation](Installation-DE.md) · [Funktionen](Funktionen-DE.md) · [Zum Wiki-Start](Home.md)
 
 ## Prefix-Listen anlegen
 

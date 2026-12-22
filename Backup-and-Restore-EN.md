@@ -1,6 +1,6 @@
 # Backup and Restore (English)
 
-[Deutsch](Backup-und-Restore-DE) · [Installation](Installation-EN) · [Wiki home](Home)
+[Deutsch](Backup-und-Restore-DE.md) · [Installation](Installation-EN.md) · [Wiki home](Home.md)
 
 ![Backup page](assets/backup.png)
 
