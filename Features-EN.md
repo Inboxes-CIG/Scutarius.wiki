@@ -12,14 +12,14 @@ LAN/management network, never directly from the WAN.
 
 | Area | Brief overview |
 |---|---|
-| Firewall / NAT | nftables, zones, filter chains/rules, address lists, **IP blocklists** with automatic drop and daily update timer (common feeds preconfigured but disabled), source/destination NAT, IPv4/IPv6 |
-| Interfaces / L2 | Physical interfaces, VLANs, bridges, bonds/LACP, VXLAN, VRRP, MTU, MAC override |
+| Firewall / NAT | nftables, zones, filter chains/rules, address lists, **IP blocklists** and **Geo-IP country filter** with automatic drop and daily update timer (common feeds preconfigured but disabled), source/destination NAT (optionally WAN-IP-bound), MikroTik-like default rules, IPv4/IPv6 |
+| Interfaces / L2 | Physical interfaces, VLANs, bridges, bonds/LACP, VXLAN, VRRP, MTU, MAC override, **multiple IPv4/IPv6 addresses per interface** (e.g. several WAN IPs) |
 | IP addresses / DHCP / services | Static addresses, DHCPv4/v6, SLAAC; dedicated **DHCP** menu (DHCPv4 server, IPv6/SLAAC, static and current leases via dnsmasq/Kea), **DNS** with DNS server per interface |
 | Routing | FRR with BGP (prefix lists inbound/outbound per neighbor), OSPF/OSPFv3 (area filters in/out), static routes, policy routing, kernel routes |
 | Multi-WAN / QoS | Up to eight providers, failover/balance, health checks, HTB QoS |
 | WireGuard | Multiple interfaces, peers, key rotation, import/export — **disabled by default** |
 | IPsec | Site-to-site/LAN-to-LAN only, per connection **VTI** or **policy-based** — **disabled by default** |
-| OpenConnect | TLS/DTLS VPN, groups with IPv4/optional IPv6 pools, IPv6 routes/DNS/filters, NAT66, LDAP/AD, RADIUS, TOTP, no default users |
+| OpenConnect | TLS/DTLS VPN, **optional bind IP** (`listen-host`, e.g. port 443 only on one WAN IP), groups with IPv4/optional IPv6 pools, IPv6 routes/DNS/filters, NAT66, LDAP/AD, RADIUS, TOTP, no default users |
 | IDS/IPS & PKI | Suricata with custom rules, alerts tab and **rule category drop overrides**; internal CA, certificates, ACME/Let's Encrypt |
 | System | Roles (`admin`/`operator`/`readonly`), audit log, NTP, backups with timer/retention, **bilingual German/English web GUI** |
 
@@ -35,6 +35,8 @@ LAN/management network, never directly from the WAN.
 - Common IP blocklists (FireHOL Level 1, Spamhaus DROP/DROPv6, abuse.ch
   Feodo Tracker) are preconfigured disabled and only take effect after enabling
   them and clicking **Refresh sources**.
+- The **console installer** asks for topology incl. IPv4/IPv6, DHCPv4 and DNS and adopts them directly; there is no GUI first-run wizard anymore.
+- **Geo-IP** is disabled by default and only takes effect after selecting countries and clicking **Update Geo-IP**.
 - See [Installation](Installation-EN) for the procedure.
 
 ## Further pages
