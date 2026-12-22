@@ -59,10 +59,24 @@ sudo cat /var/lib/kea/kea-leases6.csv
 - **Allowlist**: Nur ausgewählte Länder werden zugelassen; alle anderen
   öffentlichen IPs werden verworfen. Private/LAN-/VPN-/Link-Local-Netze bleiben
   ausgenommen.
+- **Geo-IP-Whitelist**: Einzelne IPs/CIDRs (max. 256, kein `/0`) werden im Blocklist- und Allowlist-Modus nie durch Geo-IP verworfen (Quelle und Ziel); gilt nur für Geo-IP, nicht für IP-Blocklisten.
 - Allowlist-Regeln greifen je IP-Familie erst, wenn Netze geladen sind
   (Fail-open, kein Lockout); fehlende Feeds lädt Scutarius beim Speichern
   automatisch nach. Im Allowlist-Modus müssen auch DNS/NTP/Update-Ziele in
   ausgewählten Ländern liegen.
+
+## Externer GUI-Zugriff und Block-Log
+
+- **System → GUI-Zugriff** erlaubt die WebGUI für einzelne Quell-IPs/CIDRs über
+  WAN (IPv4/IPv6, kein `0.0.0.0/0` oder `::/0`). Die Firewall öffnet den
+  GUI-Port nur auf WAN-Interfaces für diese Quellen; die WebGUI bindet nur bei
+  aktivem Zugriff auf alle Interfaces. Ein-/Ausschalten startet die WebGUI kurz
+  neu (ca. 2 s), Listenänderungen wirken sofort.
+- **Logs → Block-Log** (`/logs?tab=blocks`) zeigt blockierte Pakete aus dem
+  Kernel-Journal mit Grund (Blockliste, Geo-IP, OpenConnect-Gruppen,
+  Standardregeln, Policy, Filterregel-Logging) sowie Quelle/Ziel/Ports und
+  bietet eine Suche. Automatische Drops werden auf 60 Einträge/Minute pro Regel
+  begrenzt.
 
 ## IDS-Alerts und sprechende Interface-Namen
 
@@ -175,8 +189,8 @@ lädt die Feeds manuell neu.
 - **Virtuelle NICs (Proxmox/KVM/virtio)**: Der L2-Helfer prüft vor
   `ethtool -s ... autoneg on`, ob die NIC Autonegotiation unterstützt, und
   überspringt den Aufruf bei `virtio_net` (z. B. `ens18`).
-- **Version**: aktuell **0.8.12**; bis auf weiteres wird nur die letzte Stelle
-  erhöht (`0.8.7` → `0.8.12` …).
+- **Version**: aktuell **0.8.14**; bis auf weiteres wird nur die letzte Stelle
+  erhöht (`0.8.7` → `0.8.14` …).
 
 ## Bestehende Installation aktualisieren
 

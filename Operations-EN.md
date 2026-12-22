@@ -57,10 +57,23 @@ sudo cat /var/lib/kea/kea-leases6.csv
 - **Blocklist**: selected countries are blocked.
 - **Allowlist**: only selected countries are permitted; all other public IPs
   are dropped. Private/LAN/VPN/link-local networks stay exempt.
+- **Geo-IP whitelist**: individual IPs/CIDRs (max. 256, no `/0`) are never dropped by Geo-IP in blocklist or allowlist mode (source and destination); applies to Geo-IP only, not IP blocklists.
 - Allowlist rules take effect per IP family only once networks are loaded
   (fail-open, no lockout); missing feeds are downloaded automatically when
   saving. In allowlist mode DNS/NTP/update targets must also be in selected
   countries.
+
+## External GUI access and block log
+
+- **System → GUI access** allows the WebGUI for individual source IPs/CIDRs via
+  WAN (IPv4/IPv6, no `0.0.0.0/0` or `::/0`). The firewall opens the GUI port
+  only on WAN interfaces for these sources; the WebGUI binds all interfaces only
+  while enabled. Toggling restarts the WebGUI briefly (about 2 s); list changes
+  apply immediately.
+- **Logs → Block log** (`/logs?tab=blocks`) shows blocked packets from the
+  kernel journal with reason (blocklist, Geo-IP, OpenConnect groups, default
+  rules, policy, filter rule logging), source/destination/ports and search.
+  Automatic drops are rate-limited to 60 entries/minute per rule.
 
 ## IDS alerts and speaking interface names
 
@@ -165,8 +178,8 @@ sudo cat /var/lib/kea/kea-leases6.csv
 - **Virtual NICs (Proxmox/KVM/virtio)**: the L2 helper checks whether the NIC
   supports autonegotiation before calling `ethtool -s ... autoneg on` and
   skips the call on `virtio_net` (e.g. `ens18`).
-- **Version**: currently **0.8.12**; until further notice only the last digit is
-  incremented (`0.8.7` → `0.8.12` ...).
+- **Version**: currently **0.8.14**; until further notice only the last digit is
+  incremented (`0.8.7` → `0.8.14` ...).
 
 ## Update an existing installation
 
